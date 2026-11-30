@@ -12,6 +12,9 @@ start:
     mov sp, 0x7C00
     sti
 
+    mov byte [disk_retries], 3
+
+.read_kernel:
     mov ah, 0x02
     mov al, 4
     mov ch, 0
@@ -20,8 +23,18 @@ start:
     mov dl, [boot_drive]
     mov bx, 0x1000
     int 0x13
-    jc disk_error
+    jnc .read_ok
 
+    ; a transient floppy error is common: reset the controller and retry
+    dec byte [disk_retries]
+    jz disk_error
+
+    mov ah, 0x00
+    mov dl, [boot_drive]
+    int 0x13
+    jmp .read_kernel
+
+.read_ok:
     jmp 0x0000:0x1000
 
 disk_error:
@@ -33,7 +46,8 @@ disk_error:
     hlt
     jmp .halt_system
 
-boot_drive db 0
+boot_drive   db 0
+disk_retries db 0
 
 panic_cat  db "  /\_/\  ", 0x0D, 0x0A
            db " ( o.o ) > Disk read error!", 0x0D, 0x0A

@@ -1,11 +1,12 @@
 [org 0x7c00]
 
 start:
-    mov [boot_drive], dl
-
     cli
     xor ax, ax
     mov ds, ax
+
+    ; DS must be valid before writing to a memory operand
+    mov [boot_drive], dl
     mov es, ax
     mov ss, ax
     mov sp, 0x7C00

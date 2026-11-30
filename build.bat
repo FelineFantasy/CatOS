@@ -22,5 +22,11 @@ if %errorlevel% neq 0 (
 echo [3/3] Gluing bootloader and kernel into os.img...
 copy /b boot.bin + kernel.bin os.img > nul
 
+if %errorlevel% neq 0 (
+    echo [ERROR] Failed to assemble os.img!
+    pause
+    exit /b %errorlevel%
+)
+
 echo [SUCCESS] Build finished. Image ready!
 pause

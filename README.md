@@ -21,7 +21,7 @@ CatOS is an independent bootloader that takes full control of the CPU immediatel
 ### Technical Details:
 
 - 🛠️ **Pure Assembly:** Written 100% in 16-bit x86 Real Mode NASM.
-- ⚡ **BIOS Interruption Free:** Renders text cleanly without risking typical hardware-specific screen clearing conflicts on custom motherboards.
+- ⚡ **Minimal BIOS I/O:** Text output and keyboard input use only standard BIOS services (INT 10h/INT 16h), without third-party drivers or hardware-specific screen clearing conflicts.
 - 🛑 **Safe Halting:** Implements a strict `cli` + `hlt` loop. It completely disables hardware interrupts, safely freezing the CPU into an absolute zero-power saving state, preventing toxic boot loops.
 - 💾 **512-Byte Hard Limit:** Perfectly optimized to fit into the master boot record (Sector 1) with the mandatory `0xAA55` boot signature.
 
